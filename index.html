@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StayFinder — Peaceful Botanical Stays & Retreats</title>
+  <meta name="description" content="Discover serene homestays, mountain cabins, backwater houseboats, and eco-villas across India.">
+  <!-- Colorful Botanical SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Fixed Left Colorful Social Media Bar (Facebook, Instagram, YouTube) -->
+  <nav class="social-rail" aria-label="Official Social Channels">
+    <a class="social-pill fb" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" data-label="Facebook" aria-label="Follow StayFinder on Facebook">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V22h3.4z"/></svg>
+    </a>
+    <a class="social-pill ig" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" data-label="Instagram" aria-label="Follow StayFinder on Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="social-pill yt" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" data-label="YouTube" aria-label="Subscribe to StayFinder on YouTube">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.7 12 4.7 12 4.7s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2C1 8.9 1 12 1 12s0 3.1.5 4.8a2.8 2.8 0 0 0 2 2c1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2c.5-1.7.5-4.8.5-4.8s0-3.1-.5-4.8zM9.8 15.1V8.9l5.5 3.1-5.5 3.1z"/></svg>
+    </a>
+  </nav>
+
+  <!-- Sticky Header -->
+  <header class="top">
+    <a class="brand" href="#" aria-label="StayFinder home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M3 11l9-7 9 7v9H3z"/>
+          <path d="M9 20v-6h6v6"/>
+        </svg>
+      </span>
+      StayFinder
+    </a>
+
+    <div class="top-actions">
+      <a class="nav-pill" href="converter.html" title="Convert JPEG photos to WebP">WebP Tool</a>
+      <button type="button" class="nav-pill accent" data-open-enquiry>Enquire Now</button>
+    </div>
+  </header>
+
+  <!-- Botanical Hero & Search Pill -->
+  <section class="hero" aria-label="Search serene stays">
+    <div class="hero-inner">
+      <span class="hero-kicker">Curated Nature & Heritage Escapes</span>
+      <h1>Find your peaceful sanctuary, pick your dates.</h1>
+      <p>Handpicked lakeview homestays, cedar mountain cabins, emerald backwater houseboats, and misty tea-estate bungalows.</p>
+
+      <form class="search" id="search" role="search">
+        <label>Where or what
+          <input id="q" type="search" placeholder="Udaipur, pool, tea estate…" autocomplete="off">
+        </label>
+        <label>Check-in
+          <input id="cin" type="date">
+        </label>
+        <label>Check-out
+          <input id="cout" type="date">
+        </label>
+        <label>Guests
+          <input id="guests" type="number" min="1" max="12" value="1">
+        </label>
+        <button class="go" type="submit" aria-label="Search stays">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-4-4"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main Directory -->
+  <main>
+    <div class="bar">
+      <div class="chips" id="chips" role="group" aria-label="Stay type"></div>
+      <div class="tools">
+        <label>Rating
+          <select id="minRating">
+            <option value="0">Any</option>
+            <option value="4">4.0+</option>
+            <option value="4.5">4.5+</option>
+            <option value="4.8">4.8+</option>
+          </select>
+        </label>
+        <label>Sort
+          <select id="sort">
+            <option value="recommended">Recommended</option>
+            <option value="rating">Top rated</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <p class="count" id="count" aria-live="polite"></p>
+    <section class="grid" id="grid" aria-label="Stays"></section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <span>© 2026 StayFinder · Peaceful Botanical Stays</span>
+    <div class="footer-links">
+      <a href="converter.html">JPEG → WebP Converter</a>
+      <a href="/admin">Admin sign in</a>
+      <button type="button" data-open-enquiry>Open Enquiry Pop-Up</button>
+    </div>
+  </footer>
+
+  <!-- Stay Detail & Booking Modal -->
+  <dialog id="detail" aria-label="Stay details"></dialog>
+
+  <!-- 5-Second Timed Enquiry Pop-Up Modal (Routes to Admin Panel) -->
+  <dialog id="enquiryModal" class="enq-dialog" aria-labelledby="enqHeading">
+    <div class="dlg-head">
+      <div>
+        <span class="eyebrow">Personal Stay Concierge</span>
+        <h2 id="enqHeading">Plan Your Peaceful Getaway</h2>
+      </div>
+      <button type="button" class="x" aria-label="Close enquiry pop-up" data-close-enq>×</button>
+    </div>
+
+    <div class="enq-banner">
+      <strong>Tell us what you are looking for</strong>
+      <p>Share your dates and preferences—your enquiry goes directly to our Admin Panel team for tailored stay recommendations.</p>
+    </div>
+
+    <form id="enquiryForm" class="enq-form">
+      <input type="hidden" name="source" id="enqSource" value="5s_popup_modal">
+      <div class="enq-grid">
+        <label class="field">Full Name *
+          <input type="text" name="fullName" placeholder="e.g. Ananya Sharma" required maxlength="60">
+        </label>
+        <label class="field">Phone / WhatsApp *
+          <input type="tel" name="phone" placeholder="+91 98310 02429" required maxlength="24">
+        </label>
+      </div>
+
+      <div class="enq-grid">
+        <label class="field">Email Address
+          <input type="email" name="email" placeholder="you@example.com" maxlength="80">
+        </label>
+        <label class="field">Preferred Destination
+          <input type="text" name="destination" placeholder="Udaipur, Manali, Coorg, Kerala...">
+        </label>
+      </div>
+
+      <div class="enq-grid">
+        <label class="field">Check-In Date
+          <input type="date" name="checkIn" id="enqCin">
+        </label>
+        <label class="field">Check-Out Date
+          <input type="date" name="checkOut" id="enqCout">
+        </label>
+      </div>
+
+      <div class="enq-grid">
+        <label class="field">Guests
+          <input type="number" name="guests" min="1" max="20" value="2">
+        </label>
+        <label class="field">Nightly Budget
+          <select name="budgetRange">
+            <option value="Flexible">Flexible</option>
+            <option value="Under ₹3,000">Under ₹3,000 / night</option>
+            <option value="₹3,000 – ₹6,000">₹3,000 – ₹6,000 / night</option>
+            <option value="₹6,000+ Luxury">₹6,000+ Luxury Sanctuary</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="field">Special Notes or Preferences
+        <textarea name="notes" rows="2" placeholder="Lake view, pet-friendly, elderly-accessible, organic meals..." maxlength="300"></textarea>
+      </label>
+
+      <button type="submit" class="btn">Send Enquiry to Admin Panel</button>
+    </form>
+    <div id="enqFeedback" aria-live="polite"></div>
+  </dialog>
+
+  <!-- Floating Bottom-Right Round WhatsApp Button & Concierge Popover -->
+  <div class="wa-corner-wrap">
+    <div class="wa-popover" id="waPopover" role="dialog" aria-label="WhatsApp Concierge">
+      <div class="wa-pop-head">
+        <div>
+          <strong>StayFinder WhatsApp</strong>
+          <small>Instant booking & availability support</small>
+        </div>
+        <button type="button" class="wa-pop-close" id="waPopClose" aria-label="Close WhatsApp chat">×</button>
+      </div>
+      <div class="wa-pop-body">
+        <div class="wa-quick-chips">
+          <button type="button" data-wa-quick="Hi StayFinder! Please share available stays for this weekend.">Weekend availability</button>
+          <button type="button" data-wa-quick="Hi StayFinder! I need help planning a family retreat.">Family retreat help</button>
+          <button type="button" data-wa-quick="Hi StayFinder! Do you have group discounts?">Group booking rates</button>
+        </div>
+        <form class="wa-pop-form" id="waPopForm">
+          <input type="text" id="waPopInput" placeholder="Write a message..." aria-label="WhatsApp message">
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+
+    <button type="button" class="wa-corner-btn" id="waCornerBtn" aria-expanded="false" aria-controls="waPopover" title="Chat with StayFinder on WhatsApp" aria-label="Chat with StayFinder on WhatsApp">
+      <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+        <path d="M16.04 3.2c-7.03 0-12.74 5.7-12.74 12.73 0 2.24.59 4.43 1.7 6.36L3.2 28.8l6.69-1.75a12.7 12.7 0 0 0 6.15 1.57h.01c7.03 0 12.74-5.71 12.74-12.74 0-3.4-1.32-6.6-3.73-9a12.66 12.66 0 0 0-9.02-3.68zm0 23.27h-.01a10.56 10.56 0 0 1-5.38-1.47l-.39-.23-3.97 1.04 1.06-3.87-.25-.4a10.55 10.55 0 0 1-1.62-5.61c0-5.84 4.75-10.59 10.6-10.59 2.83 0 5.49 1.1 7.49 3.1a10.52 10.52 0 0 1 3.1 7.5c0 5.84-4.76 10.53-10.63 10.53zm5.81-7.93c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.08-1.11 2.64 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.15-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37z"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- Modular Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/services.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

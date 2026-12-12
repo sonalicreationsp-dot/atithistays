@@ -1,0 +1,33 @@
+:root{--leaf:#1f4d3a;--mist:#f1f6f2;--line:#cfded3;--ink:#173025}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--mist);color:var(--ink)}
+header,footer{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;padding:.75rem 1.25rem;background:var(--leaf);color:#fff}
+header a{color:#fff;margin-left:auto}
+nav{display:flex;gap:.25rem;flex-wrap:wrap}
+footer{position:sticky;bottom:0}
+footer span{margin-right:auto}
+main{max-width:1000px;margin:auto;padding:1.25rem}
+button{font:inherit;padding:.45rem .9rem;border:1px solid var(--leaf);border-radius:8px;background:var(--leaf);color:#fff;cursor:pointer}
+button.quiet{background:#fff;color:var(--leaf)}
+nav button{border-color:transparent}
+nav button.on,#save{background:#fff;color:var(--leaf)}
+[hidden]{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.75rem}
+label{display:block;font-weight:600;margin-bottom:.75rem}
+input,textarea{display:block;width:100%;font:inherit;font-weight:400;padding:.5rem;border:1px solid var(--line);border-radius:8px}
+details,.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;margin-bottom:.75rem}
+summary{cursor:pointer;font-weight:700}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:end;border-bottom:1px solid var(--line);margin-bottom:.75rem}
+.row>label{flex:1;min-width:130px}
+.row>button{margin-bottom:.75rem}
+.thumbs{display:flex;gap:.5rem;flex-wrap:wrap}
+.thumbs img{width:110px;height:74px;object-fit:cover;border-radius:8px}
+body.signed-out{background:var(--leaf)}
+body.signed-out header{justify-content:center}
+body.signed-out header a{margin:0}
+.login{max-width:380px;margin:6vh auto;padding:1.75rem}
+.login h1{margin:0 0 1rem;font:700 1.6rem Georgia,serif}
+.login>button{width:100%}
+.login .link{background:none;border:0;color:var(--leaf);text-decoration:underline;margin-top:.5rem}
+.pw{display:flex;gap:.4rem}
+.pw .eye{background:#fff;color:var(--leaf);border-color:var(--line);line-height:0}

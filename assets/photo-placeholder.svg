@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Photo unavailable">
+  <rect width="400" height="300" fill="#EAF1EC"/>
+  <path d="M200 92c-26 22-40 46-40 70 0 22 18 40 40 40s40-18 40-40c0-24-14-48-40-70z" fill="#DCE8E0"/>
+  <path d="M200 112v88" stroke="#2E6F56" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+  <text x="200" y="240" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#4F6358">Photo unavailable</text>
+</svg>

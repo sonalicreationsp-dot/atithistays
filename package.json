@@ -1,0 +1,6 @@
+{
+  "name": "stayfinder",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "dependencies": { "redis": "^4.7.0" }
+}
